@@ -25,6 +25,8 @@ struct Twist
 {
     float u = 0;
     float v = 0; // This will always be 0 in the robot frame.
+    float ur = 0;
+    float ul = 0;
     float omega = 0;
 
     Twist(void) {}

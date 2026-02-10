@@ -6,15 +6,32 @@
 
 void Robot::UpdatePose(const Twist& twist)
 {
-    /**
-     * TODO: Add your FK algorithm to update currPose here.
-     */
+    float omega = twist.omega;
+    float u = twist.u;
+
+    float oldTheta = currPose.theta;
+    currPose.theta = oldTheta + 0.02*omega;
+
+    float oldX = currPose.x;
+    float oldY = currPose.y;
+
+    float R = 0;
+    if (!((twist.ur - twist.ul) == 0)){
+        R = ROBOT_RADIUS * ((twist.ur + twist.ul) / (twist.ur - twist.ul));
+    }
+
+    currPose.x = oldX + R * (sin(currPose.theta) - sin(oldTheta));
+    currPose.y = oldY + R * (cos(oldTheta) - cos(currPose.theta));
 
 #ifdef __NAV_DEBUG__
     TeleplotPrint("x", currPose.x);
     TeleplotPrint("y", currPose.y);
     TeleplotPrint("theta", currPose.theta);
+    TeleplotPrint("R", R);
+    TeleplotPrint("sin", (sin(currPose.theta) - sin(oldTheta)));
+    TeleplotPrint("cos", (-cos(currPose.theta) + cos(oldTheta)));
 #endif
+
 
 }
 

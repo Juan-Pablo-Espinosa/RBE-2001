@@ -8,7 +8,6 @@ Romi32U4EncodedMotor<RIGHT_XOR, RIGHT_B, PWM_R, DIR_R, OCR_R> rightMotor("R");
  * Because it's declared static, we initialize Chassis::loopFlag here.
  */
 uint8_t Chassis::loopFlag = 0;
-
 /**
  * For taking snapshots and raising the flag.
  */
@@ -128,6 +127,7 @@ void Chassis::InitializeMotors(void)
 
     leftMotor.InitializeMotor();
     rightMotor.InitializeMotor();
+
 }
 
 void Chassis::SetMotorEfforts(int16_t left, int16_t right) 
@@ -140,16 +140,20 @@ void Chassis::SetMotorEfforts(int16_t left, int16_t right)
 Twist Chassis::CalcOdomFromWheelMotion(void)
 {
     Twist velocity;
-    /**
-     * TODO: Calculate velocities from wheel motion, which are held in leftMotor.spped and rightMotor.speed.
-     * Note that you might want to calculate the deltas instead of speeds (to save some floating point maths). 
-     * 
-     * In that case, you should return a Pose instead of a Twist.
-     */
-
+    
+    float rightSpeedDelta = (rightMotor.speed/RIGHT_TICKS_PER_CM)*(1000.0/20.0);
+    float leftSpeedDelta = (leftMotor.speed/LEFT_TICKS_PER_CM)*(1000.0/20.0);
+    velocity.u = float(rightSpeedDelta + leftSpeedDelta) / float(2.0f);
+    velocity.omega = (rightSpeedDelta - leftSpeedDelta) / (2.0f * ROBOT_RADIUS);
+    velocity.ur = rightSpeedDelta;
+    velocity.ul = leftSpeedDelta;
 #ifdef __NAV_DEBUG__
     TeleplotPrint("u", velocity.u);
     TeleplotPrint("omega", velocity.omega);
+    TeleplotPrint("LeftEncoder", leftMotor.speed);
+    TeleplotPrint("RightEncoder", rightMotor.speed);
+    TeleplotPrint("RightSpeed", velocity.ur);
+    TeleplotPrint("LeftSpeed", velocity.ul);
 #endif
 
     return velocity;
