@@ -13,6 +13,7 @@ protected:
     {
         ROBOT_IDLE,
         ROBOT_DRIVE_TO_POINT,
+        ROBOT_DONE,
     };
     ROBOT_STATE robotState = ROBOT_IDLE;
 

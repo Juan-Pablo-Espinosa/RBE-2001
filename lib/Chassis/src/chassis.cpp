@@ -132,7 +132,7 @@ void Chassis::InitializeMotors(void)
 
 void Chassis::SetMotorEfforts(int16_t left, int16_t right) 
 {
-    leftMotor.SetMotorEffortDirect(left); 
+    leftMotor.SetMotorEffortDirect(left * 1.09); 
     rightMotor.SetMotorEffortDirect(right);
 }
 
@@ -148,12 +148,12 @@ Twist Chassis::CalcOdomFromWheelMotion(void)
     velocity.ur = rightSpeedDelta;
     velocity.ul = leftSpeedDelta;
 #ifdef __NAV_DEBUG__
-    TeleplotPrint("u", velocity.u);
-    TeleplotPrint("omega", velocity.omega);
-    TeleplotPrint("LeftEncoder", leftMotor.speed);
-    TeleplotPrint("RightEncoder", rightMotor.speed);
-    TeleplotPrint("RightSpeed", velocity.ur);
-    TeleplotPrint("LeftSpeed", velocity.ul);
+    // TeleplotPrint("u", velocity.u);
+    // TeleplotPrint("omega", velocity.omega);
+    // TeleplotPrint("LeftEncoder", leftMotor.speed);
+    // TeleplotPrint("RightEncoder", rightMotor.speed);
+    // TeleplotPrint("RightSpeed", velocity.ur);
+    // TeleplotPrint("LeftSpeed", velocity.ul);
 #endif
 
     return velocity;
